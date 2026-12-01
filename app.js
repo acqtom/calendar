@@ -33,14 +33,14 @@
   };
 
   const CATS = {
-    adriel: { label: 'Adriel', icon: ICONS.person, color: '#df4a9e' },
-    alex: { label: 'Alex', icon: ICONS.person, color: '#0b9fbf' },
-    call: { label: 'Call', icon: ICONS.phone, color: '#14a05a' },
-    morning: { label: 'Morning routine', icon: ICONS.sunrise, color: '#e3a008' },
-    wind: { label: 'Wind down', icon: ICONS.moon, color: '#7a5af0' },
-    deep: { label: 'Deep work', icon: ICONS.bolt, color: '#1048e0' },
-    walk: { label: 'Walk', icon: ICONS.feet, color: '#5c9c1c' },
-    eat: { label: 'Eat', icon: ICONS.utensils, color: '#ee6430' },
+    adriel: { label: 'Adriel', icon: ICONS.person, color: '#e2a9b8' },
+    alex: { label: 'Alex', icon: ICONS.person, color: '#9cc3d5' },
+    call: { label: 'Call', icon: ICONS.phone, color: '#a8c8a0' },
+    morning: { label: 'Morning routine', icon: ICONS.sunrise, color: '#e6cc8f' },
+    wind: { label: 'Wind down', icon: ICONS.moon, color: '#b9a9d6' },
+    deep: { label: 'Deep work', icon: ICONS.bolt, color: '#8a6e5c' },
+    walk: { label: 'Walk', icon: ICONS.feet, color: '#bccf9a' },
+    eat: { label: 'Eat', icon: ICONS.utensils, color: '#eab79b' },
   };
   const DEFAULT_CAT = 'deep';
   // built-in categories plus any the user adds (state.customCats: [{ id, label, color, icon }])
@@ -879,7 +879,7 @@
   }
 
   // --- new category form ---
-  const CAT_COLORS = ['#1048e0', '#0b9fbf', '#14a05a', '#5c9c1c', '#e3a008', '#ee6430', '#d23b3b', '#df4a9e', '#7a5af0', '#55554f'];
+  const CAT_COLORS = ['#8a6e5c', '#9cc3d5', '#a8c8a0', '#bccf9a', '#e6cc8f', '#eab79b', '#dd9f97', '#e2a9b8', '#b9a9d6', '#8f877d'];
   const CAT_ICONS = ['tag', 'star', 'heart', 'briefcase', 'book', 'dumbbell', 'person', 'phone', 'sunrise', 'moon', 'bolt', 'feet', 'utensils'];
   let newCat = { color: CAT_COLORS[0], icon: 'tag' };
   function renderCatPickers() {
