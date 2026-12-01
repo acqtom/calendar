@@ -876,7 +876,27 @@
       </label>`).join('')
       + `<button type="button" class="opt opt-add" id="catAddBtn"><span class="icon-tile">${ICONS.plus}</span><span class="label">New category</span></button>`;
     if (!dlg.querySelector('input[name="cat"]:checked')) dlg.querySelector(`input[name="cat"][value="${DEFAULT_CAT}"]`).checked = true;
+    syncCatTrigger();
   }
+
+  // --- category picker pop-up ---
+  const catPop = $('#catPop');
+  function syncCatTrigger() {
+    const k = dlg.querySelector('input[name="cat"]:checked')?.value || DEFAULT_CAT;
+    const c = catById(k) || CATS[DEFAULT_CAT];
+    $('#catTrigger').style.setProperty('--c', c.color);
+    $('#catTriggerIcon').innerHTML = c.icon;
+    $('#catTriggerLabel').textContent = c.label;
+  }
+  $('#catTrigger').addEventListener('click', () => { closeCatForm(); catPop.showModal(); });
+  $('#fCats').addEventListener('change', (ev) => {
+    if (ev.target.name !== 'cat') return;
+    syncCatTrigger();
+    catPop.close();
+  });
+  catPop.addEventListener('click', (ev) => {
+    if (ev.target === catPop || ev.target.closest('[data-close-cat]')) catPop.close();
+  });
 
   // --- new category form ---
   const CAT_COLORS = ['#8a6e5c', '#9cc3d5', '#a8c8a0', '#bccf9a', '#e6cc8f', '#eab79b', '#dd9f97', '#e2a9b8', '#b9a9d6', '#8f877d'];

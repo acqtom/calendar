@@ -828,3 +828,24 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   .month-head div { padding: 10px 4px; text-align: center; font-size: 11px; }
   .sheet form { padding: 18px; }
 }
+
+/* ---------- Category picker ---------- */
+.cat-trigger {
+  --c: var(--accent);
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 14px 10px 10px; text-align: left;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+.cat-trigger:hover { border-color: var(--edge); box-shadow: var(--shadow); }
+.cat-trigger .icon-tile { color: color-mix(in srgb, var(--c) 55%, #000); background: color-mix(in srgb, var(--c) 18%, #fff); border-color: color-mix(in srgb, var(--c) 40%, #fff); }
+.cat-trigger-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cat-trigger-text small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.cat-trigger-text strong { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-trigger-chev { width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.cat-sheet { width: min(560px, calc(100vw - 32px)); }
+.cat-sheet-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+
+/* roomy notes */
+.notes-box { min-height: 200px; line-height: 1.55; font-size: 15px; padding: 14px 16px; }

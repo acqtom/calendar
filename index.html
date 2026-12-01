@@ -149,7 +149,18 @@
 
       <div class="field">
         <span>Category</span>
-        <div class="opt-grid" id="fCats"></div>
+        <button type="button" class="cat-trigger" id="catTrigger" aria-haspopup="dialog">
+          <span class="icon-tile" id="catTriggerIcon"></span>
+          <span class="cat-trigger-text"><small>Choose category</small><strong id="catTriggerLabel"></strong></span>
+          <span class="cat-trigger-chev" aria-hidden="true"></span>
+        </button>
+        <dialog id="catPop" class="sheet cat-sheet" aria-label="Choose category">
+          <div class="cat-sheet-body">
+            <div class="sheet-head">
+              <h2>Choose category</h2>
+              <button type="button" class="icon-btn" data-close-cat aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <div class="opt-grid" id="fCats"></div>
         <div class="cat-new" id="catNew" hidden>
           <input id="catName" placeholder="Category name, e.g. Gym" maxlength="30" aria-label="New category name">
           <div class="cat-pick-row"><span>Colour</span><div class="swatches" id="catColors" role="radiogroup" aria-label="Colour"></div></div>
@@ -159,6 +170,8 @@
             <button type="button" class="btn sm primary" id="catSave">Add category</button>
           </div>
         </div>
+          </div>
+        </dialog>
       </div>
 
       <div class="field">
@@ -172,7 +185,7 @@
 
       <label class="field">
         <span>Notes</span>
-        <textarea id="fNotes" rows="2" maxlength="2000" placeholder="Optional"></textarea>
+        <textarea id="fNotes" class="notes-box" rows="8" maxlength="5000" placeholder="Optional — jot down anything about this task…"></textarea>
       </label>
 
       <p class="tz-note"><span class="dot-live"></span>Times in <strong id="fTz"></strong></p>
